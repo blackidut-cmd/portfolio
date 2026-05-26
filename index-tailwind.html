@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gbriel | Fullstack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#667eea',
+            secondary: '#764ba2',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .skill-bar {
+      transition: width 1s ease-in-out;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px -15px rgba(102, 126, 234, 0.4);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-2xl font-bold gradient-text">Gbriel</a>
+      <ul class="hidden md:flex space-x-8 text-sm font-medium">
+        <li><a href="#about" class="hover:text-purple-600 transition">About</a></li>
+        <li><a href="#projects" class="hover:text-purple-600 transition">Projects</a></li>
+        <li><a href="#skills" class="hover:text-purple-600 transition">Skills</a></li>
+        <li><a href="#contact" class="hover:text-purple-600 transition">Contact</a></li>
+      </ul>
+      <a href="#contact" class="md:hidden text-purple-600"><i class="fas fa-bars text-xl"></i></a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="absolute inset-0 gradient-bg opacity-5"></div>
+    <div class="absolute -top-40 -left-40 w-80 h-80 bg-purple-300 rounded-full blur-3xl opacity-20"></div>
+    <div class="absolute -bottom-40 -right-40 w-80 h-80 bg-blue-300 rounded-full blur-3xl opacity-20"></div>
+    <div class="text-center z-10 px-6">
+      <div class="inline-flex items-center justify-center w-24 h-24 rounded-full gradient-bg mb-8 shadow-lg">
+        <span class="text-white text-4xl font-bold">G</span>
+      </div>
+      <h1 class="text-5xl md:text-7xl font-extrabold gradient-text mb-4">Gbriel</h1>
+      <p class="text-xl md:text-2xl text-gray-600 font-light mb-8">Fullstack Developer</p>
+      <p class="max-w-lg mx-auto text-gray-500 mb-10">Building beautiful, performant, and accessible web experiences with modern technologies.</p>
+      <div class="flex justify-center gap-4">
+        <a href="#projects" class="gradient-bg text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl hover:opacity-90 transition">View Projects</a>
+        <a href="#contact" class="border-2 border-purple-400 text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-purple-50 transition">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center gradient-text mb-4">About Me</h2>
+      <div class="w-20 h-1 gradient-bg rounded-full mx-auto mb-12"></div>
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-lg text-gray-600 leading-relaxed mb-6">
+          I'm a passionate Fullstack Developer with expertise in building modern web applications. I love turning complex problems into simple, beautiful, and intuitive solutions. With a strong foundation in both frontend and backend technologies, I bring ideas to life from concept to deployment.
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+          <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
+            <i class="fas fa-code text-2xl gradient-text mb-2"></i>
+            <p class="font-semibold text-sm">Clean Code</p>
+          </div>
+          <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
+            <i class="fas fa-rocket text-2xl gradient-text mb-2"></i>
+            <p class="font-semibold text-sm">Performance</p>
+          </div>
+          <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
+            <i class="fas fa-mobile-alt text-2xl gradient-text mb-2"></i>
+            <p class="font-semibold text-sm">Responsive</p>
+          </div>
+          <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
+            <i class="fas fa-users text-2xl gradient-text mb-2"></i>
+            <p class="font-semibold text-sm">Collaboration</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center gradient-text mb-4">Projects</h2>
+      <div class="w-20 h-1 gradient-bg rounded-full mx-auto mb-12"></div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-md border border-gray-100">
+          <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center mb-6 shadow-md">
+            <i class="fas fa-shopping-cart text-white text-xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">E-Commerce App</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">A full-featured e-commerce platform with product management, cart, checkout, and payment integration.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">React</span>
+            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Node.js</span>
+            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">MongoDB</span>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-md border border-gray-100">
+          <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center mb-6 shadow-md">
+            <i class="fas fa-robot text-white text-xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">AI Chat Dashboard</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Real-time AI-powered chat dashboard with message history, user management, and analytics.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Next.js</span>
+            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">WebSocket</span>
+            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Python</span>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-md border border-gray-100">
+          <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center mb-6 shadow-md">
+            <i class="fas fa-chart-line text-white text-xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Analytics Platform</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Real-time analytics dashboard with interactive charts, data filtering, and export capabilities.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Vue.js</span>
+            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">D3.js</span>
+            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">FastAPI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center gradient-text mb-4">Skills</h2>
+      <div class="w-20 h-1 gradient-bg rounded-full mx-auto mb-12"></div>
+      <div class="space-y-6">
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="font-semibold text-sm">JavaScript / TypeScript</span>
+            <span class="text-sm text-gray-500">90%</span>
+          </div>
+          <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+            <div class="skill-bar h-full rounded-full gradient-bg" style="width: 90%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="font-semibold text-sm">React & Next.js</span>
+            <span class="text-sm text-gray-500">85%</span>
+          </div>
+          <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+            <div class="skill-bar h-full rounded-full gradient-bg" style="width: 85%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="font-semibold text-sm">Node.js / Python</span>
+            <span class="text-sm text-gray-500">80%</span>
+          </div>
+          <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+            <div class="skill-bar h-full rounded-full gradient-bg" style="width: 80%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="font-semibold text-sm">Databases (SQL & NoSQL)</span>
+            <span class="text-sm text-gray-500">75%</span>
+          </div>
+          <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+            <div class="skill-bar h-full rounded-full gradient-bg" style="width: 75%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="font-semibold text-sm">DevOps & Cloud</span>
+            <span class="text-sm text-gray-500">70%</span>
+          </div>
+          <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+            <div class="skill-bar h-full rounded-full gradient-bg" style="width: 70%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 gradient-bg">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold text-white mb-4">Get In Touch</h2>
+      <div class="w-20 h-1 bg-white/60 rounded-full mx-auto mb-12"></div>
+      <p class="text-white/80 text-lg mb-10 max-w-lg mx-auto">Have a project in mind or just want to say hi? I'd love to hear from you.</p>
+      <div class="flex justify-center gap-6 mb-12">
+        <a href="mailto:gbriel@example.com" class="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white text-2xl hover:bg-white/20 hover:scale-110 transition">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="https://github.com/gbriel" target="_blank" class="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white text-2xl hover:bg-white/20 hover:scale-110 transition">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/gbriel" target="_blank" class="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white text-2xl hover:bg-white/20 hover:scale-110 transition">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+      </div>
+      <p class="text-white/60 text-sm">&copy; 2026 Gbriel. Built with <i class="fas fa-heart text-pink-300"></i> and Tailwind CSS.</p>
+    </div>
+  </section>
+
+</body>
+</html>
