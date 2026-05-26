@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gbriel | Fullstack Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { 900: '#0a0a0f', 800: '#12121a', 700: '#1a1a2e', 600: '#2a2a3e' },
+                        neon: '#00f5ff',
+                        neonpink: '#ff007f',
+                        neongreen: '#00ff88',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        
+        * { font-family: 'Space Grotesk', sans-serif; }
+        
+        body {
+            background: #0a0a0f;
+            color: #e0e0e0;
+        }
+
+        .neon-border {
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.05), inset 0 0 10px rgba(0, 245, 255, 0.02);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.15), 0 0 40px rgba(0, 245, 255, 0.05);
+        }
+
+        .card-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.1), 0 0 60px rgba(0, 245, 255, 0.05);
+            border-color: rgba(0, 245, 255, 0.4);
+        }
+
+        .text-neon-glow {
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.5), 0 0 20px rgba(0, 245, 255, 0.3);
+        }
+
+        .skill-fill {
+            background: linear-gradient(90deg, #00f5ff, #00ff88);
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+        }
+
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+            color: #00f5ff;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .glow-pulse {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 245, 255, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(0, 245, 255, 0.4); }
+        }
+
+        .gradient-text-neon {
+            background: linear-gradient(135deg, #00f5ff, #ff007f, #00ff88);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="grid-bg">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-dark-900/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-wider text-neon font-bold text-neon">[ Gbriel ]</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-sm text-gray-400 hover:text-neon transition-colors">Tentang</a>
+                <a href="#projects" class="text-sm text-gray-400 hover:text-neon transition-colors">Proyek</a>
+                <a href="#skills" class="text-sm text-gray-400 hover:text-neon transition-colors">Skill</a>
+                <a href="#contact" class="text-sm text-gray-400 hover:text-neon transition-colors">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-neon/5 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-neonpink/5 rounded-full blur-[100px]"></div>
+        </div>
+        <div class="text-center z-10 px-6 max-w-4xl">
+            <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-dark-700 neon-border glow-pulse mb-8 floating">
+                <span class="text-3xl font-bold text-neon">G</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl font-bold mb-4">
+                <span class="gradient-text-neon">Gbriel</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 mb-3 tracking-widest uppercase">Fullstack Developer</p>
+            <div class="flex items-center justify-center gap-2 text-gray-500 mb-8">
+                <span class="w-8 h-px bg-neon/50"></span>
+                <span class="text-sm tracking-[0.3em] text-neon typing-cursor">BUILD · CREATE · INNOVATE</span>
+                <span class="w-8 h-px bg-neon/50"></span>
+            </div>
+            <p class="max-w-xl mx-auto text-gray-500 mb-10 leading-relaxed">
+                Membangun aplikasi web modern dengan kode bersih, performa tinggi, 
+                dan pengalaman pengguna yang luar biasa.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#projects" class="inline-flex items-center gap-2 bg-neon text-dark-900 px-8 py-3 rounded-full font-bold hover:bg-white transition-all neon-glow">
+                    Lihat Proyek <i class="fas fa-arrow-right text-sm"></i>
+                </a>
+                <a href="#contact" class="inline-flex items-center gap-2 border border-neon/30 text-neon px-8 py-3 rounded-full font-semibold hover:bg-neon/10 transition-all">
+                    Hubungi Saya
+                </a>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2">
+            <div class="w-6 h-10 border-2 border-gray-600 rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-neon rounded-full mt-2 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-32 bg-dark-800/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-neon text-sm tracking-[0.3em] uppercase mb-2">// tentang saya</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-white">Kenali Saya</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-neon to-neongreen mx-auto mt-6"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+                <div class="space-y-5">
+                    <p class="text-gray-400 leading-relaxed">
+                        Saya adalah seorang <span class="text-neon font-semibold">Fullstack Developer</span> yang 
+                        berdedikasi menciptakan solusi digital inovatif. Dengan pengalaman di berbagai 
+                        teknologi modern, saya mengubah ide kompleks menjadi produk yang sederhana, 
+                        cepat, dan indah.
+                    </p>
+                    <p class="text-gray-500 leading-relaxed">
+                        Setiap baris kode yang saya tulis adalah perpaduan antara fungsionalitas 
+                        dan estetika. Saya percaya bahwa teknologi terbaik adalah yang tidak terlihat 
+                        — seamless, intuitive, dan powerful.
+                    </p>
+                    <div class="flex gap-8 pt-4">
+                        <div>
+                            <p class="text-3xl font-bold text-neon">3+</p>
+                            <p class="text-xs text-gray-500 tracking-wider mt-1">TAHUN PENGALAMAN</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-neongreen">20+</p>
+                            <p class="text-xs text-gray-500 tracking-wider mt-1">PROYEK SELESAI</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-neonpink">15+</p>
+                            <p class="text-xs text-gray-500 tracking-wider mt-1">KLIENT PUAS</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square rounded-2xl bg-dark-700 neon-border flex items-center justify-center">
+                        <span class="text-8xl font-bold text-neon/20">G</span>
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-gradient-to-br from-neon/10 to-neonpink/10 rounded-2xl border border-white/5 -z-10"></div>
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-gradient-to-tr from-neongreen/10 to-neon/10 rounded-full -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-neon text-sm tracking-[0.3em] uppercase mb-2">// proyek terbaru</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-white">Yang Saya Buat</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-neon to-neonpink mx-auto mt-6"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="group bg-dark-800 rounded-2xl p-8 neon-border card-glow transition-all duration-500">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-neon/20 to-transparent flex items-center justify-center mb-6 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-store text-neon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-neon transition-colors">E-Commerce App</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Platform e-commerce lengkap dengan manajemen produk, keranjang, checkout, dan integrasi pembayaran.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 rounded-full bg-neon/10 text-neon border border-neon/20">React</span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-neongreen/10 text-neongreen border border-neongreen/20">Node.js</span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-neonpink/10 text-neonpink border border-neonpink/20">MongoDB</span>
+                    </div>
+                </div>
+
+                <div class="group bg-dark-800 rounded-2xl p-8 neon-border card-glow transition-all duration-500">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-neonpink/20 to-transparent flex items-center justify-center mb-6 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-brain text-neonpink"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-neonpink transition-colors">AI Chat Platform</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Platform chat berbasis AI real-time dengan riwayat pesan, manajemen user, dan analitik.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 rounded-full bg-neon/10 text-neon border border-neon/20">Next.js</span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-neongreen/10 text-neongreen border border-neongreen/20">WebSocket</span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-neonpink/10 text-neonpink border border-neonpink/20">Python</span>
+                    </div>
+                </div>
+
+                <div class="group bg-dark-800 rounded-2xl p-8 neon-border card-glow transition-all duration-500">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-neongreen/20 to-transparent flex items-center justify-center mb-6 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-chart-simple text-neongreen"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-neongreen transition-colors">Dashboard Analitik</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Dashboard real-time dengan grafik interaktif, filter data, dan kemampuan ekspor laporan.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 rounded-full bg-neon/10 text-neon border border-neon/20">Vue.js</span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-neongreen/10 text-neongreen border border-neongreen/20">D3.js</span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-neonpink/10 text-neonpink border border-neonpink/20">FastAPI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-32 bg-dark-800/50">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-neon text-sm tracking-[0.3em] uppercase mb-2">// keahlian</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-white">Tech Stack</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-neon to-neongreen mx-auto mt-6"></div>
+            </div>
+            <div class="space-y-6">
+                <div class="group bg-dark-800 rounded-xl p-5 neon-border hover:border-neon/40 transition-all">
+                    <div class="flex justify-between mb-3">
+                        <span class="font-semibold text-white group-hover:text-neon transition-colors"><i class="fab fa-js text-neon mr-2"></i>JavaScript / TypeScript</span>
+                        <span class="text-sm text-neon">92%</span>
+                    </div>
+                    <div class="w-full h-2 bg-dark-700 rounded-full overflow-hidden">
+                        <div class="skill-fill h-full rounded-full" style="width: 0%" id="skill1"></div>
+                    </div>
+                </div>
+                <div class="group bg-dark-800 rounded-xl p-5 neon-border hover:border-neon/40 transition-all">
+                    <div class="flex justify-between mb-3">
+                        <span class="font-semibold text-white group-hover:text-neon transition-colors"><i class="fab fa-react text-neonpink mr-2"></i>React & Next.js</span>
+                        <span class="text-sm text-neonpink">88%</span>
+                    </div>
+                    <div class="w-full h-2 bg-dark-700 rounded-full overflow-hidden">
+                        <div class="skill-fill h-full rounded-full" style="width: 0%" id="skill2"></div>
+                    </div>
+                </div>
+                <div class="group bg-dark-800 rounded-xl p-5 neon-border hover:border-neon/40 transition-all">
+                    <div class="flex justify-between mb-3">
+                        <span class="font-semibold text-white group-hover:text-neon transition-colors"><i class="fab fa-node text-neongreen mr-2"></i>Node.js / Python</span>
+                        <span class="text-sm text-neongreen">85%</span>
+                    </div>
+                    <div class="w-full h-2 bg-dark-700 rounded-full overflow-hidden">
+                        <div class="skill-fill h-full rounded-full" style="width: 0%" id="skill3"></div>
+                    </div>
+                </div>
+                <div class="group bg-dark-800 rounded-xl p-5 neon-border hover:border-neon/40 transition-all">
+                    <div class="flex justify-between mb-3">
+                        <span class="font-semibold text-white group-hover:text-neon transition-colors"><i class="fas fa-database text-neon mr-2"></i>SQL & NoSQL</span>
+                        <span class="text-sm text-neonpink">80%</span>
+                    </div>
+                    <div class="w-full h-2 bg-dark-700 rounded-full overflow-hidden">
+                        <div class="skill-fill h-full rounded-full" style="width: 0%" id="skill4"></div>
+                    </div>
+                </div>
+                <div class="group bg-dark-800 rounded-xl p-5 neon-border hover:border-neon/40 transition-all">
+                    <div class="flex justify-between mb-3">
+                        <span class="font-semibold text-white group-hover:text-neon transition-colors"><i class="fas fa-cloud text-neongreen mr-2"></i>DevOps & Cloud</span>
+                        <span class="text-sm text-neongreen">75%</span>
+                    </div>
+                    <div class="w-full h-2 bg-dark-700 rounded-full overflow-hidden">
+                        <div class="skill-fill h-full rounded-full" style="width: 0%" id="skill5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-neon/5 to-neonpink/5 rounded-full blur-[120px]"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <p class="text-neon text-sm tracking-[0.3em] uppercase mb-2">// kontak</p>
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Mari Bekerja Sama</h2>
+            <p class="text-gray-400 mb-12 max-w-lg mx-auto">Punya project menarik? Ingin diskusi? Atau sekadar ngobrol? Yuk, hubungi saya!</p>
+            <div class="flex justify-center gap-6 mb-16">
+                <a href="mailto:gbriel@example.com" class="w-16 h-16 rounded-2xl bg-dark-800 neon-border flex items-center justify-center text-2xl text-neon hover:bg-neon/10 hover:scale-110 hover:border-neon/60 transition-all duration-300">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://github.com/gbriel" target="_blank" class="w-16 h-16 rounded-2xl bg-dark-800 neon-border flex items-center justify-center text-2xl text-neonpink hover:bg-neonpink/10 hover:scale-110 hover:border-neonpink/60 transition-all duration-300">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://linkedin.com/in/gbriel" target="_blank" class="w-16 h-16 rounded-2xl bg-dark-800 neon-border flex items-center justify-center text-2xl text-neongreen hover:bg-neongreen/10 hover:scale-110 hover:border-neongreen/60 transition-all duration-300">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://instagram.com/gbriel" target="_blank" class="w-16 h-16 rounded-2xl bg-dark-800 neon-border flex items-center justify-center text-2xl text-orange-400 hover:bg-orange-400/10 hover:scale-110 hover:border-orange-400/60 transition-all duration-300">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-sm text-gray-600">
+                <span class="text-neon">[ Gbriel ]</span> — Fullstack Developer
+            </p>
+            <p class="text-sm text-gray-600">
+                &copy; 2026 — Dibangun dengan <span class="text-neonpink"><i class="fas fa-heart"></i></span> dari <span class="text-neongreen">Indonesia</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Animate skill bars on scroll -->
+    <script>
+        function animateSkills() {
+            const skills = ['skill1', 'skill2', 'skill3', 'skill4', 'skill5'];
+            const percentages = [92, 88, 85, 80, 75];
+            skills.forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    setTimeout(() => { el.style.width = percentages[i] + '%'; }, 300 * i);
+                }
+            });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateSkills();
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const skillsSection = document.getElementById('skills');
+        if (skillsSection) observer.observe(skillsSection);
+    </script>
+
+</body>
+</html>
